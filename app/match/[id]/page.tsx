@@ -64,12 +64,14 @@ export default function MatchPage({ params }: { params: Promise<{ id: string }> 
         ? `${match.player2?.name} & ${match.player4?.name}`
         : match.player2?.name;
 
-    const isSets = match.target_points <= 5;
+    const isSets = match.target_points <= 10;
+    const sport = match.sport || 'CARROM';
+    const isTT = sport === 'TT';
 
     return (
         <div className="min-h-screen text-white font-sans flex flex-col relative overflow-hidden">
             {/* Background Atmosphere */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-red-600/10 blur-[100px] rounded-full pointer-events-none"></div>
+            <div className={`absolute top-0 left-1/2 -translate-x-1/2 w-full h-[500px] ${isTT ? 'bg-blue-600/10' : 'bg-red-600/10'} blur-[100px] rounded-full pointer-events-none`}></div>
 
             <div className="relative z-10 p-6 md:p-10 flex justify-between items-center">
                 <Link href="/" className="inline-flex items-center text-gray-400 hover:text-white transition-colors group">
@@ -78,6 +80,13 @@ export default function MatchPage({ params }: { params: Promise<{ id: string }> 
                     </div>
                     <span className="font-medium">Back to Arena</span>
                 </Link>
+
+                <div className={`text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded border ${isTT
+                        ? 'border-blue-500/30 text-blue-400 bg-blue-500/10'
+                        : 'border-yellow-500/30 text-yellow-400 bg-yellow-500/10'
+                    }`}>
+                    {isTT ? 'TABLE TENNIS' : 'CARROM'}
+                </div>
             </div>
 
             <div className="flex-1 flex flex-col items-center justify-center p-4 pb-20">
@@ -97,7 +106,9 @@ export default function MatchPage({ params }: { params: Promise<{ id: string }> 
                     <div className="order-2 lg:order-1 relative group">
                         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-3 truncate max-w-xs mx-auto leading-tight drop-shadow-lg">{p1Name}</h2>
                         <div className="w-24 h-1 bg-gradient-to-r from-transparent via-white/50 to-transparent mx-auto rounded-full mb-3"></div>
-                        <p className="text-sm font-bold text-gray-500 uppercase tracking-[0.2em]">White Team</p>
+                        <p className="text-sm font-bold text-gray-500 uppercase tracking-[0.2em]">
+                            {isTT ? 'Team A' : 'White Team'}
+                        </p>
 
                         {/* Glow effect */}
                         <div className="absolute inset-0 bg-white/5 blur-3xl rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 pointer-events-none"></div>
@@ -110,7 +121,7 @@ export default function MatchPage({ params }: { params: Promise<{ id: string }> 
                             <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-black rounded-full blur opacity-50"></div>
 
                             <div className="bg-black/40 backdrop-blur-2xl border border-white/10 rounded-[3rem] p-8 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden">
-                                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-red-500 to-transparent opacity-50"></div>
+                                <div className={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent ${isTT ? 'via-blue-500' : 'via-red-500'} to-transparent opacity-50`}></div>
 
                                 <div className="absolute top-6 left-0 right-0 text-center">
                                     <span className="bg-white/10 text-white/70 text-[10px] sm:text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest border border-white/5">
@@ -140,7 +151,9 @@ export default function MatchPage({ params }: { params: Promise<{ id: string }> 
                     <div className="order-3 lg:order-3 relative group">
                         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-3 truncate max-w-xs mx-auto leading-tight drop-shadow-lg">{p2Name}</h2>
                         <div className="w-24 h-1 bg-gradient-to-r from-transparent via-white/50 to-transparent mx-auto rounded-full mb-3"></div>
-                        <p className="text-sm font-bold text-gray-500 uppercase tracking-[0.2em]">Black Team</p>
+                        <p className="text-sm font-bold text-gray-500 uppercase tracking-[0.2em]">
+                            {isTT ? 'Team B' : 'Black Team'}
+                        </p>
 
                         {/* Glow effect */}
                         <div className="absolute inset-0 bg-white/5 blur-3xl rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 pointer-events-none"></div>
@@ -150,7 +163,7 @@ export default function MatchPage({ params }: { params: Promise<{ id: string }> 
             </div>
 
             <div className="absolute bottom-6 w-full text-center text-gray-700 text-xs tracking-widest uppercase opacity-40">
-                Live Carrom Scoring System
+                Live Scoring System
             </div>
         </div>
     );
