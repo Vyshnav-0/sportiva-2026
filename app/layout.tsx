@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Carrom Live Arena",
+  title: "Sportiva 2026",
   description: "Real-time scores and match updates",
 };
 

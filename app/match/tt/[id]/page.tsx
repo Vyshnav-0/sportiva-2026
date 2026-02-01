@@ -87,8 +87,15 @@ export default function MatchPage({ params }: { params: Promise<{ id: string }> 
                     <span className="font-medium">Back to Arena</span>
                 </Link>
 
-                <div className="text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded border border-blue-500/30 text-blue-400 bg-blue-500/10">
-                    TABLE TENNIS
+                <div className="flex flex-col items-end gap-1">
+                    <div className="text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded border border-blue-500/30 text-blue-400 bg-blue-500/10">
+                        TABLE TENNIS
+                    </div>
+                    {match.match_title && (
+                        <div className="text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded border border-yellow-500/30 text-yellow-400 bg-yellow-500/10">
+                            {match.match_title}
+                        </div>
+                    )}
                 </div>
             </div>
 

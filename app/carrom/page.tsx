@@ -10,8 +10,8 @@ export default function CarromPage() {
     const [activeTab, setActiveTab] = useState<'live' | 'history'>('live');
 
     const fetchMatches = async () => {
-        setLoading(true);
-        const tenMinsAgo = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+
+        const threeHoursAgo = new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString();
 
         let query = supabase
             .from('matches')
@@ -19,7 +19,8 @@ export default function CarromPage() {
             .or('sport.eq.CARROM,sport.is.null');
 
         if (activeTab === 'live') {
-            query = query.or(`is_completed.eq.false,completed_at.gt.${tenMinsAgo}`)
+            query = query.eq('is_completed', false)
+                .gt('created_at', threeHoursAgo)
                 .order('created_at', { ascending: false });
         } else {
             query = query.eq('is_completed', true)
@@ -36,6 +37,7 @@ export default function CarromPage() {
     };
 
     useEffect(() => {
+        setLoading(true);
         fetchMatches();
         const interval = setInterval(fetchMatches, 5000);
         return () => clearInterval(interval);
@@ -55,8 +57,8 @@ export default function CarromPage() {
                     <button
                         onClick={() => setActiveTab('live')}
                         className={`px-6 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'live'
-                                ? 'bg-red-600 text-white shadow-lg shadow-red-500/20'
-                                : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                            ? 'bg-red-600 text-white shadow-lg shadow-red-500/20'
+                            : 'text-slate-400 hover:text-white hover:bg-slate-800'
                             }`}
                     >
                         Live Arena
@@ -64,8 +66,8 @@ export default function CarromPage() {
                     <button
                         onClick={() => setActiveTab('history')}
                         className={`px-6 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'history'
-                                ? 'bg-red-600 text-white shadow-lg shadow-red-500/20'
-                                : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                            ? 'bg-red-600 text-white shadow-lg shadow-red-500/20'
+                            : 'text-slate-400 hover:text-white hover:bg-slate-800'
                             }`}
                     >
                         Match History
